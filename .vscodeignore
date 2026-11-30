@@ -1,11 +1,15 @@
 .orca/**
 .claude/**
 .codex/**
+.copilot/**
 .coord/**
 .git/**
 .github/**
 artifact/**
-publish.bat
+test/**
 scripts/**
+publish.bat
+*.vsix
 .gitignore
 .vscodeignore
+install.cmd
