@@ -23,9 +23,52 @@
   "extensionDependencies": [
     "asciidoctor.asciidoctor-vscode"
   ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "contributes": {
     "asciidoc.previewStyles": [
       "./style.css"
-    ]
+    ],
+    "commands": [
+      {
+        "command": "asciidocPreviewLight2026.apply",
+        "title": "Apply",
+        "category": "AsciiDoc Preview Light 2026"
+      },
+      {
+        "command": "asciidocPreviewLight2026.restore",
+        "title": "Restore",
+        "category": "AsciiDoc Preview Light 2026"
+      }
+    ],
+    "configuration": {
+      "title": "AsciiDoc Preview Light 2026",
+      "properties": {
+        "asciidocPreviewLight2026.mode": {
+          "type": "string",
+          "enum": [
+            "workaround",
+            "native"
+          ],
+          "default": "workaround",
+          "scope": "application",
+          "enumDescriptions": [
+            "Generate a combined stylesheet and set asciidoc.preview.style in the user settings (for Asciidoctor VS Code versions that do not load extension-provided styles).",
+            "Rely only on the style contributed through asciidoc.previewStyles. Releases the setting this extension made."
+          ],
+          "description": "How Light 2026 is applied to the AsciiDoc preview."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/"
   }
 }
